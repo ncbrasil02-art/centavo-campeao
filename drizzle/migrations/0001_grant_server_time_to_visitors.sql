@@ -1,0 +1,1 @@
+GRANT EXECUTE ON FUNCTION public.get_server_time() TO anon, authenticated;

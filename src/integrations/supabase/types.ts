@@ -25,6 +25,7 @@ export type Database = {
           target_id: string | null
           target_type: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_id?: string | null
@@ -55,6 +56,7 @@ export type Database = {
           tenant_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -80,6 +82,7 @@ export type Database = {
           text: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           created_at?: string | null
@@ -107,6 +110,7 @@ export type Database = {
           message: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           auction_id: string
           created_at?: string | null
@@ -161,6 +165,7 @@ export type Database = {
           tenant_id: string
           timer_duration: number | null
         }
+        ComputedFields: never
         Insert: {
           bid_count?: number | null
           confirmed_at?: string | null
@@ -243,6 +248,7 @@ export type Database = {
           title: string | null
           transition_duration: number | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           created_at?: string | null
@@ -289,6 +295,7 @@ export type Database = {
           price: number
           tenant_id: string
         }
+        ComputedFields: never
         Insert: {
           bid_amount: number
           created_at?: string
@@ -317,6 +324,7 @@ export type Database = {
           price_at_bid: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           auction_id?: string | null
           created_at?: string
@@ -370,6 +378,7 @@ export type Database = {
           message: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           auction_id?: string | null
           created_at?: string
@@ -431,6 +440,7 @@ export type Database = {
           tenant_id: string
           timer_seconds: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           current_price?: number | null
@@ -471,6 +481,7 @@ export type Database = {
           template_text: string
           tenant_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -498,6 +509,7 @@ export type Database = {
           tenant_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string | null
@@ -532,6 +544,7 @@ export type Database = {
           slug: string | null
           tenant_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -564,6 +577,7 @@ export type Database = {
           phone: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           cpf?: string | null
           created_at?: string | null
@@ -613,6 +627,7 @@ export type Database = {
           state: string | null
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bid_balance?: number | null
@@ -666,6 +681,7 @@ export type Database = {
           start_after_minutes: number | null
           stop_after_minutes: number | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           auction_id?: string | null
@@ -724,6 +740,7 @@ export type Database = {
           state: string | null
           username: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           city?: string | null
@@ -799,6 +816,7 @@ export type Database = {
           whatsapp_float_enabled: boolean | null
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           android_app_url?: string | null
           block_background_color?: string | null
@@ -922,6 +940,7 @@ export type Database = {
           role: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           chat_id: string
           content: string
@@ -960,6 +979,7 @@ export type Database = {
           user_id: string | null
           visitor_name: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           handoff_whatsapp?: boolean
@@ -995,6 +1015,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           answer: string
@@ -1026,6 +1047,7 @@ export type Database = {
           ticket_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -1062,6 +1084,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1094,6 +1117,7 @@ export type Database = {
           tenant_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           api_key: string
           created_at?: string
@@ -1130,6 +1154,7 @@ export type Database = {
           tenant_id: string
           to_email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -1165,6 +1190,7 @@ export type Database = {
           tenant_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           enabled?: boolean
@@ -1203,6 +1229,7 @@ export type Database = {
           tenant_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           auction_id?: string | null
@@ -1265,6 +1292,7 @@ export type Database = {
           type: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -1335,6 +1363,7 @@ export type Database = {
           winner_user_id: string | null
           winner_value: number | null
         }
+        ComputedFields: never
         Insert: {
           bid_step?: number
           closed_at?: string | null
@@ -1402,6 +1431,7 @@ export type Database = {
           user_id: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
@@ -1448,6 +1478,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1473,6 +1504,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
@@ -1510,6 +1542,7 @@ export type Database = {
           savings_percentage: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           auction_id?: string | null
           created_at?: string
@@ -1581,6 +1614,7 @@ export type Database = {
           status: string | null
           timer_duration: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "auctions_product_id_fkey"
@@ -1600,6 +1634,7 @@ export type Database = {
           profile: Json | null
           savings_percentage: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_user_ranking: {
@@ -1611,6 +1646,7 @@ export type Database = {
           user_id: string | null
           username: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -1659,7 +1695,10 @@ export type Database = {
       }
       admin_get_winner_full: { Args: { p_auction_id: string }; Returns: Json[] }
       admin_list_claims: { Args: { p_search?: string }; Returns: Json[] }
-      admin_list_online_profiles: { Args: never; Returns: Json[] }
+      admin_list_online_profiles: {
+        Args: Record<PropertyKey, never>
+        Returns: Json[]
+      }
       admin_list_profiles: {
         Args: { p_limit?: number; p_offset?: number; p_search?: string }
         Returns: {
@@ -1667,15 +1706,18 @@ export type Database = {
           total_count: number
         }[]
       }
-      admin_list_robots: { Args: never; Returns: Json[] }
-      admin_list_unique_campaigns: { Args: never; Returns: Json[] }
+      admin_list_robots: { Args: Record<PropertyKey, never>; Returns: Json[] }
+      admin_list_unique_campaigns: {
+        Args: Record<PropertyKey, never>
+        Returns: Json[]
+      }
       admin_update_winner_payment: {
         Args: { p_auction_id: string; p_status: string }
         Returns: Json
       }
       buy_credits: { Args: { p_package_id: string }; Returns: Json }
-      can_manage_banners: { Args: never; Returns: boolean }
-      check_is_admin: { Args: never; Returns: boolean }
+      can_manage_banners: { Args: Record<PropertyKey, never>; Returns: boolean }
+      check_is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       complete_payment: {
         Args: { p_external_id?: string; p_transaction_id: string }
         Returns: Json
@@ -1687,17 +1729,23 @@ export type Database = {
             Args: { p_method: string; p_package_id: string; p_user_id?: string }
             Returns: Json
           }
-      ensure_live_auctions_robot_settings: { Args: never; Returns: undefined }
-      expire_welcome_bids: { Args: never; Returns: Json }
-      get_admin_stats: { Args: never; Returns: Json }
-      get_admin_stats_v2: { Args: never; Returns: Json }
+      ensure_live_auctions_robot_settings: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      expire_welcome_bids: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_admin_stats: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_admin_stats_v2: { Args: Record<PropertyKey, never>; Returns: Json }
       get_my_bids_history: {
         Args: { p_limit?: number; p_offset?: number }
         Returns: Json[]
       }
-      get_my_dashboard_stats: { Args: never; Returns: Json }
+      get_my_dashboard_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_my_profile: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avatar_url: string | null
           bid_balance: number | null
@@ -1722,15 +1770,15 @@ export type Database = {
           isSetofReturn: false
         }
       }
-      get_my_purchases: { Args: never; Returns: Json[] }
-      get_my_tickets: { Args: never; Returns: Json[] }
+      get_my_purchases: { Args: Record<PropertyKey, never>; Returns: Json[] }
+      get_my_tickets: { Args: Record<PropertyKey, never>; Returns: Json[] }
       get_my_unique_bid_status: {
         Args: { p_campaign_id: string }
         Returns: Json
       }
-      get_my_unique_bids: { Args: never; Returns: Json[] }
-      get_my_winners: { Args: never; Returns: Json[] }
-      get_server_time: { Args: never; Returns: string }
+      get_my_unique_bids: { Args: Record<PropertyKey, never>; Returns: Json[] }
+      get_my_winners: { Args: Record<PropertyKey, never>; Returns: Json[] }
+      get_server_time: { Args: Record<PropertyKey, never>; Returns: string }
       get_ticket_messages: { Args: { p_ticket_id: string }; Returns: Json[] }
       get_winner_payment: {
         Args: { p_auction_id: string }
@@ -1750,7 +1798,7 @@ export type Database = {
         Args: { p_amount: number; p_user_id: string }
         Returns: Json
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       log_admin_action: {
         Args: {
           p_action: string
@@ -1776,8 +1824,11 @@ export type Database = {
         Args: { p_campaign_id: string; p_value: number }
         Returns: Json
       }
-      process_robot_bids: { Args: never; Returns: Json }
-      process_robot_bids_admin: { Args: never; Returns: Json }
+      process_robot_bids: { Args: Record<PropertyKey, never>; Returns: Json }
+      process_robot_bids_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       reply_support_ticket: {
         Args: { p_body: string; p_ticket_id: string }
         Returns: Json
@@ -1787,7 +1838,7 @@ export type Database = {
         Args: { p_auction_id: string; p_url: string }
         Returns: Json
       }
-      tick_auctions: { Args: never; Returns: Json }
+      tick_auctions: { Args: Record<PropertyKey, never>; Returns: Json }
       track_user_presence: {
         Args: { p_page: string; p_user_id: string }
         Returns: undefined
