@@ -6,10 +6,8 @@ import { useSettings } from "@/hooks/useSettings";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Clock, User, MessageSquare, Zap, Eye, Volume2, VolumeX, Calendar, ShieldCheck, Trophy, Wallet, Info, UserPlus } from "lucide-react";
+import { Clock, User, Zap, Eye, Volume2, VolumeX, Calendar, ShieldCheck, Trophy, Wallet, Info, UserPlus } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { AuctionChat } from "./AuctionChat";
 import { toast } from "sonner";
 import { FALLBACK_PRODUCT_IMAGE, getFallbackAvatarUrl, FICTITIOUS_PARTICIPANTS, MODALITY_CONFIG } from "@/lib/constants";
 
@@ -557,30 +555,8 @@ export function AuctionCard({ auction: initialAuction }: AuctionCardProps) {
           )}
         </div>
         
-        {/* Controls (Floating on Image) */}
+        {/* Sound Control (Floating on Image) */}
         <div className="absolute right-4 top-4 flex flex-col gap-2 z-30">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button 
-                size="icon" 
-                variant="ghost" 
-                className="h-10 w-10 rounded-full border border-glass-border bg-glass backdrop-blur-md transition-all hover:bg-primary/20 hover:text-primary text-muted-foreground"
-              >
-                <MessageSquare className="h-4 w-4" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-full border-border bg-background p-0 sm:max-w-md">
-              <SheetHeader className="border-b border-border p-4">
-                <SheetTitle className="font-black italic uppercase tracking-tighter text-foreground">
-                  Chat do <span className="text-primary">Leilão</span>
-                </SheetTitle>
-              </SheetHeader>
-              <div className="h-[calc(100vh-80px)]">
-                {mounted && <AuctionChat auctionId={auction.id} isFinished={isFinished} />}
-              </div>
-            </SheetContent>
-          </Sheet>
-
           <Button 
             size="icon" 
             variant="ghost" 
@@ -615,35 +591,35 @@ export function AuctionCard({ auction: initialAuction }: AuctionCardProps) {
         </div>
 
         <div className="relative space-y-2">
-          <div className="grid grid-cols-2 gap-4 rounded-2xl border border-border bg-muted/30 p-4 backdrop-blur-sm relative z-10">
-            <div className="flex flex-col">
-              <span className="mb-1 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">
+          <div className="relative z-10 space-y-5 rounded-2xl border border-border bg-muted/30 p-5 backdrop-blur-sm">
+            <div className="flex flex-col gap-1">
+              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">
                 {(isFinished || isConfirmed || isPendingAudit) ? "Valor do Arremate:" : "Você paga:"}
               </span>
-              <span className={`text-2xl font-black text-primary transition-all duration-300 ${isNewBid ? 'scale-110 drop-shadow-[0_0_10px_color-mix(in srgb, var(--primary), transparent calc(100% - 0.5 * 100%))]' : 'scale-100'}`}>
+              <span className={`text-3xl font-black text-primary transition-all duration-300 ${isNewBid ? 'scale-110 drop-shadow-[0_0_10px_color-mix(in srgb, var(--primary), transparent calc(100% - 0.5 * 100%))]' : 'scale-100'}`}>
                 R$ {auction.current_price?.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) || "0,01"}
               </span>
             </div>
-            <div className={`relative flex flex-col items-end transition-all duration-300 ${(timeLeft <= 8 || isPendingAudit) && !isFinished && !isConfirmed ? 'drop-shadow-[0_0_15px_rgba(239,68,68,0.5)]' : isConfirmed ? 'drop-shadow-[0_0_15px_rgba(34,197,94,0.5)]' : ''}`}>
-              <span className="mb-1 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">
-                Tempo
+            <div className={`relative border-t border-border pt-4 transition-all duration-300 ${(timeLeft <= 8 || isPendingAudit) && !isFinished && !isConfirmed ? 'drop-shadow-[0_0_15px_rgba(239,68,68,0.5)]' : isConfirmed ? 'drop-shadow-[0_0_15px_rgba(34,197,94,0.5)]' : ''}`}>
+              <span className="mb-3 block text-[10px] font-black uppercase tracking-widest text-muted-foreground/50">
+                Tempo restante
               </span>
-              <div className="flex items-center gap-1.5">
-                <div className={`relative flex items-center justify-center min-w-[50px] py-1.5 rounded-xl border border-border overflow-hidden transition-all duration-300 ${
+              <div className="flex items-center gap-2">
+                <div className={`relative flex min-w-0 flex-1 items-center justify-center rounded-xl border border-border px-3 py-2 overflow-hidden transition-all duration-300 ${
                   (timeLeft <= 8 || isPendingAudit) && !isFinished && !isConfirmed
                     ? 'bg-gradient-to-br from-red-600 to-red-900 border-red-500 shadow-[0_0_20px_rgba(239,68,68,0.5)]' 
                     : isConfirmed
                     ? 'bg-gradient-to-br from-green-600 to-green-900 border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.5)]'
                     : 'bg-gradient-to-br from-background to-muted shadow-2xl'
                 }`}>
-                  <span className={`text-2xl font-black tabular-nums tracking-tighter ${
+                  <span className={`text-xl font-black tabular-nums tracking-tighter ${
                     (timeLeft <= 8 || isPendingAudit) && !isFinished && !isConfirmed ? 'text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]' : 'text-foreground'
                   }`}>
                     {isFinished || isPendingAudit || isConfirmed ? "00:00" : (
 
                       <>
                         {timeLeft >= 3600 && (
-                          <span className="text-lg mr-0.5">
+                          <span className="mr-0.5 text-base">
                             {timeParts.h}:
                           </span>
                         )}
@@ -658,10 +634,10 @@ export function AuctionCard({ auction: initialAuction }: AuctionCardProps) {
                     <div className="absolute inset-0 bg-red-500/10 shadow-[inset_0_0_20px_rgba(239,68,68,0.4)]"></div>
                   )}
                 </div>
-                <div className={`flex items-end py-1.5 px-1.5 rounded-lg border border-border bg-muted ${
+                <div className={`flex shrink-0 items-end rounded-lg border border-border bg-muted px-2 py-2 ${
                    timeLeft <= 8 && !isFinished ? 'border-red-500/20' : ''
                 }`}>
-                  <span className={`text-sm font-black tabular-nums ${
+                  <span className={`text-xs font-black tabular-nums ${
                     timeLeft <= 8 && !isFinished ? 'text-red-400' : 'text-muted-foreground/50'
                   }`}>
                     ,{isFinished ? "00" : timeParts.ms}
@@ -669,7 +645,7 @@ export function AuctionCard({ auction: initialAuction }: AuctionCardProps) {
                 </div>
               </div>
               {showBonus && (
-                <div className="absolute -top-8 right-0 animate-bounce rounded-lg border border-primary/30 bg-primary/20 px-2 py-1 text-[10px] font-black text-primary backdrop-blur-sm">
+                <div className="absolute -top-3 right-0 animate-bounce rounded-lg border border-primary/30 bg-primary/20 px-2 py-1 text-[10px] font-black text-primary backdrop-blur-sm">
                   +{timerDuration}s RESET
                 </div>
               )}

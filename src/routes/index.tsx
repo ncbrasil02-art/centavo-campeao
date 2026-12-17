@@ -8,8 +8,7 @@ import { LandingPage } from "@/components/landing/LandingPage";
 
 import { useSettings } from "@/hooks/useSettings";
 import { AuctionCard } from "@/components/AuctionCard";
-import { GlobalActivityChat } from "@/components/GlobalActivityChat";
-import { MessageSquare, X, ArrowRight, Zap, ShieldCheck, Heart, User, ArrowUpRight, Star, Quote } from "lucide-react";
+import { ArrowRight, Zap, ShieldCheck, Heart, User, ArrowUpRight, Star, Quote } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
@@ -173,13 +172,9 @@ function Index() {
   const [winners, setWinners] = useState<any[]>([]);
   const [testimonials, setTestimonials] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [showChat, setShowChat] = useState(false);
-  const [isChatExpanded, setIsChatExpanded] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const [demoAuctions, setDemoAuctions] = useState<any[]>([]);
 
   useEffect(() => {
-    setMounted(true);
     fetchData();
 
     // Subscribe to changes in auctions table
@@ -319,8 +314,6 @@ function Index() {
             </div>
           )}
 
-          <UniqueBidsBlock />
-
           {/* Featured Auctions Header */}
           <div className="container mx-auto px-4 mt-8">
              <div className="flex items-center gap-4 mb-8">
@@ -377,6 +370,8 @@ function Index() {
               )}
             </div>
           </section>
+
+          <UniqueBidsBlock />
           
           {show_secondary_banner && (
             <SecondaryBanner 
@@ -502,61 +497,6 @@ function Index() {
 
           <Footer />
         </div>
-
-        {/* Desktop Sidebar Chat */}
-        <aside className={`hidden lg:flex flex-col border-l border-white/10 shrink-0 transition-all duration-500 relative bg-black/40 backdrop-blur-xl ${isChatExpanded ? 'w-80 xl:w-96' : 'w-20'}`}>
-          {!isChatExpanded ? (
-            <div className="flex flex-col items-center py-8 gap-6 h-full">
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                onClick={() => setIsChatExpanded(true)}
-                className="w-12 h-12 rounded-2xl bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-all animate-pulse"
-              >
-                <MessageSquare className="w-6 h-6" />
-              </Button>
-              <div className="flex-1 flex items-center justify-center">
-                <p className="-rotate-90 font-black text-[10px] tracking-[0.5em] text-white/20 uppercase italic whitespace-nowrap">
-                  CHAT GLOBAL
-                </p>
-              </div>
-            </div>
-          ) : (
-            <div className="flex flex-col h-full w-full">
-              <div className="p-4 border-b border-white/10 flex items-center justify-between bg-white/5">
-                <span className="font-black text-xs text-primary italic uppercase tracking-widest">Chat Ativo</span>
-                <Button variant="ghost" size="icon" onClick={() => setIsChatExpanded(false)} className="h-8 w-8 text-white/40 hover:text-white">
-                  <X className="w-4 h-4" />
-                </Button>
-              </div>
-              <div className="flex-1 overflow-hidden">
-                {mounted && <GlobalActivityChat />}
-              </div>
-            </div>
-          )}
-        </aside>
-
-        {/* Mobile Chat Drawer Overlay */}
-        <div className={`fixed inset-0 z-[60] lg:hidden transition-transform duration-300 transform ${showChat ? 'translate-x-0' : 'translate-x-full'}`}>
-          <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" onClick={() => setShowChat(false)} />
-          <div className="absolute right-0 top-0 bottom-0 w-[85%] bg-background border-l border-white/10 shadow-2xl flex flex-col">
-            <div className="p-4 border-b border-white/10 flex items-center justify-between">
-              <span className="font-black text-primary">LIVE CHAT</span>
-              <Button size="icon" variant="ghost" onClick={() => setShowChat(false)}><X className="w-5 h-5" /></Button>
-            </div>
-            <div className="flex-1 overflow-hidden">
-              <GlobalActivityChat />
-            </div>
-          </div>
-        </div>
-
-        {/* Floating Chat Button for Mobile */}
-        <Button 
-          onClick={() => setShowChat(true)}
-          className="lg:hidden fixed bottom-6 right-6 w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-2xl z-50 flex items-center justify-center p-0"
-        >
-          <MessageSquare className="w-6 h-6" />
-        </Button>
       </div>
     </div>
   );
