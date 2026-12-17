@@ -15,6 +15,13 @@
       "when": 1797469698623,
       "tag": "0001_grant_server_time_to_visitors",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797508152901,
+      "tag": "0002_fix_product_image_in_my_bids",
+      "breakpoints": true
     }
   ]
 }
